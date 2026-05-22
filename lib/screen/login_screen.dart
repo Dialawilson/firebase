@@ -125,7 +125,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 16),
                   TextButton(
                     onPressed: () {
-                      // Navigate to signup
+                      Navigator.pushNamed(context, '/signup');
                     },
                     child: const Text('Don\'t have an account? Sign Up'),
                   ),

@@ -53,6 +53,12 @@ class HomeScreen extends StatelessWidget {
                     // Navigate to edit profile
                   },
                 ),
+                SizedBox(height: 10,),
+                ElevatedButton(onPressed: onTap, 
+                child: Text(
+
+                ))
+
               ],
             ),
           );

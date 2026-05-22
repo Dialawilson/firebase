@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class MockUser implements User {
   @override
@@ -99,6 +100,14 @@ class AuthService {
       // Update user profile
       await userCredential.user?.updateDisplayName(name);
       await userCredential.user?.reload();
+
+      // Save custom fields in Cloud Firestore
+      await FirebaseFirestore.instance.collection('users').doc(userCredential.user!.uid).set({
+        'uid': userCredential.user!.uid,
+        'name': name,
+        'email': email,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
 
       return userCredential;
     } on FirebaseAuthException catch (e) {

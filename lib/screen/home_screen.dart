@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:local_notification/screen/login_screen.dart';
 import 'package:provider/provider.dart';
 import '../auth/auth_provider.dart';
 
@@ -9,6 +10,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         title: const Text('Home'),
         actions: [
           IconButton(
@@ -54,9 +56,11 @@ class HomeScreen extends StatelessWidget {
                   },
                 ),
                 SizedBox(height: 10,),
-                ElevatedButton(onPressed: onTap, 
+                ElevatedButton(onPressed: (){
+                  Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=> LoginScreen()));
+                }, 
                 child: Text(
-
+                  'back to home'
                 ))
 
               ],

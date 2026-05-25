@@ -32,9 +32,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
       if (success) {
         // Navigation handled by AuthGuard via stream
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Login successful!')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('Login successful!')));
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(authProvider.errorMessage ?? 'Login failed')),
@@ -46,7 +46,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Login')),
+      appBar: AppBar(title: Center(child: const Text('Login'))),
       body: Consumer<AuthProvider>(
         builder: (context, authProvider, _) {
           return SingleChildScrollView(
@@ -89,7 +89,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       prefixIcon: const Icon(Icons.lock),
                       suffixIcon: IconButton(
                         icon: Icon(
-                          _showPassword ? Icons.visibility : Icons.visibility_off,
+                          _showPassword
+                              ? Icons.visibility
+                              : Icons.visibility_off,
                         ),
                         onPressed: () {
                           setState(() => _showPassword = !_showPassword);
@@ -101,7 +103,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     validator: (value) {
                       if (value?.isEmpty ?? true) return 'Password is required';
-                      if (value!.length < 6) return 'Password must be 6+ characters';
+                      if (value!.length < 6)
+                        return 'Password must be 6+ characters';
                       return null;
                     },
                   ),
